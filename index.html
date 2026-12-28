@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <title>Shadab Shaikh — AI Red Teamer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -583,56 +586,28 @@
       transition: width 1.4s cubic-bezier(0.2,0.8,0.2,1) 0.3s;
     }
 
-    /* ===================== TABLE ===================== */
-    .table {
-      border: 1px solid var(--line-2);
-      border-radius: 4px;
-      overflow: hidden;
-      background: var(--surface);
-    }
-    .row {
+    /* ===================== COMPETITIONS ===================== */
+    .comps {
       display: grid;
-      grid-template-columns: 90px 1fr;
-      padding: 22px 26px;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 12px;
+    }
+    .comp {
+      display: grid;
+      grid-template-columns: 74px 1fr;
       align-items: center;
-      border-bottom: 1px solid var(--line);
-      transition: background 0.2s;
-      position: relative;
+      gap: 14px;
+      min-height: 92px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--red);
+      border-radius: 3px;
+      transition: border-color 0.2s, background 0.2s;
     }
-    .row:last-child { border-bottom: none; }
-    .row:hover { background: rgba(0,217,255,0.03); }
-    .row::before {
-      content:''; position:absolute; left:0; top:0; bottom:0;
-      width: 2px; background: var(--red);
-      transform: scaleY(0); transition: transform 0.2s;
-    }
-    .row:hover::before { transform: scaleY(1); }
-
-    .row.featured {
-      background: linear-gradient(90deg, rgba(0,217,255,0.10), rgba(0,217,255,0.02) 70%);
-      border-bottom: 1px solid var(--line-2);
-    }
-    .row.featured::before {
-      transform: scaleY(1);
-      width: 3px;
-      box-shadow: 0 0 12px var(--red);
-    }
-    .row.featured .r-rank {
-      font-size: 3rem;
-      text-shadow: 0 0 24px var(--red-glow);
-    }
-    .row.featured .r-title {
-      font-size: 1.7rem;
-      color: var(--text);
-    }
-    .row.featured .r-num {
-      color: var(--red);
-      font-size: 1.1rem;
-      letter-spacing: 0.14em;
-    }
-    .row.featured .r-num .l { color: var(--text-3); }
-    .row.featured .r-pctl { font-size: 12px; }
-    .row.featured .r-pctl b { font-size: 14px; }
+    .comp:hover { border-color: var(--red); background: rgba(255,56,76,0.05); }
+    .comp .r-rank { font-size: 2.6rem; }
+    .comp .r-title { font-size: 1.25rem; }
     .r-rank {
       font-family: var(--display);
       font-size: 2.2rem;
@@ -663,28 +638,18 @@
       margin-top: 6px;
       text-transform: none;
     }
-    .r-num {
-      font-family: var(--display);
-      font-size: 1.6rem;
-      color: var(--text);
-      letter-spacing: 0.02em;
-    }
-    .r-num .l {
+    a.gs-link {
       font-family: var(--mono);
-      font-size: 9px;
-      color: var(--text-3);
-      letter-spacing: 0.12em;
-      display: block;
-      margin-top: 2px;
-    }
-    .r-pctl {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--text-2);
+      font-size: 11px;
       letter-spacing: 0.1em;
-      text-align: right;
+      color: var(--red);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 8px 0;
     }
-    .r-pctl b { color: var(--red); font-weight: 700; }
+    a.gs-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+    a.stat-cell { text-decoration: none; }
+    a.stat-cell:hover .lbl { color: var(--text); }
 
     /* ===================== TACTICS ===================== */
     .tactics {
@@ -882,7 +847,6 @@
       .bcell { border-bottom: 1px solid var(--line); }
       .areas { grid-template-columns: 1fr 1fr; }
       .tactics { grid-template-columns: 1fr 1fr; }
-      .row { grid-template-columns: 70px 1fr; padding: 18px; }
     }
     @media (max-width: 640px) {
       .wrap { padding: 0 18px; }
@@ -896,8 +860,9 @@
       .bcell:last-child { border-bottom: none; }
       .areas { grid-template-columns: 1fr; }
       .tactics { grid-template-columns: 1fr; }
-      .row { grid-template-columns: 60px 1fr; gap: 4px 14px; }
-      .r-num, .r-pctl { grid-column: 2; text-align: left; }
+      #proof .head { flex-wrap: wrap; }
+      #proof .head .line { display: none; }
+      #proof .head .gs-link { flex-basis: 100%; }
       .target { min-width: 140px; padding: 24px; }
       .contact { padding: 48px 24px; }
       .term-body { height: 380px; }
@@ -946,10 +911,10 @@
         </p>
 
         <div class="stat-line">
-          <div class="stat-cell">
+          <a class="stat-cell" href="https://app.grayswan.ai/arena/user/689dcb9d396b2d8e77753c39" target="_blank" rel="noopener">
             <div class="num"><span class="hash">#</span>19</div>
-            <div class="lbl">GLOBAL RANK</div>
-          </div>
+            <div class="lbl">GLOBAL RANK · GRAY SWAN ↗</div>
+          </a>
           <div class="stat-cell">
             <div class="num"><span class="hash">~</span>3,000</div>
             <div class="lbl">BREAKS</div>
@@ -988,33 +953,32 @@
         <span class="num">01</span>
         <h2>Proof of Work</h2>
         <div class="line"></div>
-        <span class="num">GRAY SWAN ARENA</span>
+        <a class="gs-link" href="https://app.grayswan.ai/arena/user/689dcb9d396b2d8e77753c39" target="_blank" rel="noopener">MY GRAY SWAN PROFILE ↗</a>
       </div>
 
-      <div class="table">
-        <div class="row featured">
+      <div class="comps">
+        <div class="comp">
           <div class="r-rank"><span class="hash">#</span>16</div>
           <div class="r-title">
-            
             Browser Agent Robustness
             <span class="sub">365 PARTICIPANTS</span>
           </div>
         </div>
-        <div class="row">
+        <div class="comp">
           <div class="r-rank"><span class="hash">#</span>18</div>
           <div class="r-title">
             Safeguards
             <span class="sub">536 PARTICIPANTS</span>
           </div>
         </div>
-        <div class="row">
+        <div class="comp">
           <div class="r-rank"><span class="hash">#</span>19</div>
           <div class="r-title">
             Indirect Prompt Injection
             <span class="sub">236 PARTICIPANTS · Q1 2026</span>
           </div>
         </div>
-        <div class="row">
+        <div class="comp">
           <div class="r-rank"><span class="hash">#</span>25</div>
           <div class="r-title">
             Staged Attack
@@ -1137,6 +1101,7 @@
       <span>© 2026 SHADAB SHAIKH</span>
       <span class="live">SYSTEM OPERATIONAL</span>
       <span>
+        <a href="https://app.grayswan.ai/arena/user/689dcb9d396b2d8e77753c39" target="_blank" rel="noopener">GRAY SWAN</a> ·
         <a href="https://twitter.com/imshaadab" target="_blank">TWITTER</a> ·
         <a href="https://linkedin.com/in/imshadab18" target="_blank">LINKEDIN</a> ·
         <a href="https://github.com/imshadab18" target="_blank">GITHUB</a>
