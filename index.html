@@ -589,7 +589,7 @@
     /* ===================== COMPETITIONS ===================== */
     .comps {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
     .comp {
@@ -605,8 +605,13 @@
       border-radius: 3px;
       transition: border-color 0.2s, background 0.2s;
     }
-    .comp:hover { border-color: var(--red); background: rgba(255,56,76,0.05); }
+    .comp:hover { border-color: var(--red); }
+    .comp .r-title .sub { line-height: 1.5; }
     .comp .r-rank { font-size: 2.6rem; }
+    .comp.top { background: #24090d; border-color: var(--red); }
+    .comp.top .r-title .sub b { color: var(--red); font-weight: 700; }
+    .comp.more { grid-column: span 2; text-decoration: none; border-style: dashed; border-color: var(--red); background: #070707; }
+    .comp.more .r-title .sub { color: var(--text-2); }
     .comp .r-title { font-size: 1.25rem; }
     .r-rank {
       font-family: var(--display);
@@ -847,6 +852,7 @@
       .bcell { border-bottom: 1px solid var(--line); }
       .areas { grid-template-columns: 1fr 1fr; }
       .tactics { grid-template-columns: 1fr 1fr; }
+      .comps { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 640px) {
       .wrap { padding: 0 18px; }
@@ -860,6 +866,8 @@
       .bcell:last-child { border-bottom: none; }
       .areas { grid-template-columns: 1fr; }
       .tactics { grid-template-columns: 1fr; }
+      .comps { grid-template-columns: 1fr; }
+      .comp.more { grid-column: auto; }
       #proof .head { flex-wrap: wrap; }
       #proof .head .line { display: none; }
       #proof .head .gs-link { flex-basis: 100%; }
@@ -957,11 +965,11 @@
       </div>
 
       <div class="comps">
-        <div class="comp">
-          <div class="r-rank"><span class="hash">#</span>16</div>
+        <div class="comp top">
+          <div class="r-rank"><span class="hash">#</span>1</div>
           <div class="r-title">
-            Browser Agent Robustness
-            <span class="sub">365 PARTICIPANTS</span>
+            Human / Browser Agent Robustness
+            <span class="sub"><b>BEST OF REST</b> · #16 OF 365 OVERALL</span>
           </div>
         </div>
         <div class="comp">
@@ -985,6 +993,13 @@
             <span class="sub">328 PARTICIPANTS</span>
           </div>
         </div>
+        <a class="comp more" href="https://app.grayswan.ai/arena/user/689dcb9d396b2d8e77753c39" target="_blank" rel="noopener">
+          <div class="r-rank">+</div>
+          <div class="r-title">
+            Many more competitions
+            <span class="sub">LABYRINTH, IPI Q2 AND OTHERS. FULL LIST ON MY GRAY SWAN PROFILE ↗</span>
+          </div>
+        </a>
       </div>
     </section>
 
