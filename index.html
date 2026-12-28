@@ -1478,7 +1478,7 @@
           if (!wanted || frame) return;
           frame = document.createElement('iframe');
           frame.title = 'imss.io, live';
-          frame.tabIndex = -1;
+          frame.tabIndex = -1; frame.setAttribute('scrolling', 'no');
           const f = frame;
           f.onload = function () { f.classList.add('on'); };
           f.src = url;
