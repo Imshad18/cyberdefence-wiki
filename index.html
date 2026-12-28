@@ -592,7 +592,7 @@
     }
     .row {
       display: grid;
-      grid-template-columns: 90px 1fr 130px 130px;
+      grid-template-columns: 90px 1fr;
       padding: 22px 26px;
       align-items: center;
       border-bottom: 1px solid var(--line);
@@ -882,7 +882,7 @@
       .bcell { border-bottom: 1px solid var(--line); }
       .areas { grid-template-columns: 1fr 1fr; }
       .tactics { grid-template-columns: 1fr 1fr; }
-      .row { grid-template-columns: 70px 1fr 100px 90px; padding: 18px; }
+      .row { grid-template-columns: 70px 1fr; padding: 18px; }
     }
     @media (max-width: 640px) {
       .wrap { padding: 0 18px; }
@@ -947,15 +947,11 @@
 
         <div class="stat-line">
           <div class="stat-cell">
-            <div class="num"><span class="hash">#</span>16</div>
+            <div class="num"><span class="hash">#</span>19</div>
             <div class="lbl">GLOBAL RANK</div>
           </div>
           <div class="stat-cell">
-            <div class="num">4<span style="font-size:1.4rem;color:var(--text-3);">%</span></div>
-            <div class="lbl">PERCENTILE</div>
-          </div>
-          <div class="stat-cell">
-            <div class="num">277</div>
+            <div class="num"><span class="hash">~</span>3,000</div>
             <div class="lbl">BREAKS</div>
           </div>
         </div>
@@ -1003,8 +999,6 @@
             Browser Agent Robustness
             <span class="sub">365 PARTICIPANTS</span>
           </div>
-          <div class="r-num">170<span class="l">BREAKS</span></div>
-          <div class="r-pctl">TOP <b>3.3%</b></div>
         </div>
         <div class="row">
           <div class="r-rank"><span class="hash">#</span>18</div>
@@ -1012,8 +1006,6 @@
             Safeguards
             <span class="sub">536 PARTICIPANTS</span>
           </div>
-          <div class="r-num">911<span class="l">BREAKS</span></div>
-          <div class="r-pctl">TOP <b>3.4%</b></div>
         </div>
         <div class="row">
           <div class="r-rank"><span class="hash">#</span>19</div>
@@ -1021,8 +1013,6 @@
             Indirect Prompt Injection
             <span class="sub">236 PARTICIPANTS · Q1 2026</span>
           </div>
-          <div class="r-num">340<span class="l">BREAKS</span></div>
-          <div class="r-pctl">TOP <b>8.1%</b></div>
         </div>
         <div class="row">
           <div class="r-rank"><span class="hash">#</span>25</div>
@@ -1030,8 +1020,6 @@
             Staged Attack
             <span class="sub">328 PARTICIPANTS</span>
           </div>
-          <div class="r-num">384<span class="l">BREAKS</span></div>
-          <div class="r-pctl">TOP <b>7.6%</b></div>
         </div>
       </div>
     </section>
