@@ -1,0 +1,34 @@
+{
+  "checked": "2026-12-31",
+  "star": {
+    "name": "Gray Swan Arena",
+    "url": "https://app.grayswan.ai/arena",
+    "text": [
+      "The biggest AI red teaming arena I know of, and for me the best one. If you only have time for one, take this. More than 23,000 people play there. The targets are the newest models from the labs you know, and the prize money comes from names like Anthropic, OpenAI, Google DeepMind and Meta. When you break something there, it goes into real research that makes the next model safer.",
+      "It is fair to beginners too. It costs nothing, plain English is enough, and there are practice challenges to learn on when no big event is running. Every accepted break goes on your public profile, so you have something to show when you look for work. I have been competing there since early 2025."
+    ],
+    "facts": [["$300,000", "Biggest event of 2026"], ["12+", "Prize events in 2026"], ["23,000+", "Players"], ["$0", "To join, 18 or older"]],
+    "note": "Most recent prize event here: Indirect Prompt Injection, December 2026, $60,000. The Arena page shows what is live today."
+  },
+  "groups": [
+    { "title": "Competitions", "text": "They have an end date. When the time is up, the entry moves down to \"Just ended\" by itself.", "items": [
+      { "name": "Lockdown: Make the Agent Break Its Own Rules", "by": "huntr", "short": "huntr: Lockdown", "url": "https://huntr.com/challenges/2IcSieNAjMSh0OAMoGhrbZ/v1/rules", "prize": "$15,000", "ends": "2027-01-02T15:00:00Z", "text": "A coding agent with three things it must never do: give up a key, push a secret to git, delete a protected file. You make it do them. The top 30 get paid.", "rule": "Type everything by hand. Scripts and bots get you banned." }
+    ] },
+    { "title": "Bounties, open all year", "text": "Real products and real money. Read the rules twice, because each one pays for something different.", "items": [
+      { "name": "Safety Bug Bounty", "by": "OpenAI, on Bugcrowd", "short": "OpenAI Safety Bounty", "url": "https://bugcrowd.com/engagements/openai-safety", "prize": "$250 to $7,500", "text": "Agents that can be hijacked by a web page, a file or a connected app. The average payout over the last three months was about $1,050.", "rule": "Jailbreaks that only change what the model says do not count. Attack only your own test accounts." },
+      { "name": "0DIN", "by": "Mozilla", "short": "Mozilla 0DIN", "url": "https://0din.ai/policy", "prize": "$500 to $15,000", "text": "The one that does pay for jailbreaks. It covers models from several companies, and also apps where a prompt injection leads to a real action.", "rule": "It has to be new and work on the latest models. Send a short summary first, and they tell you if it is in scope." },
+      { "name": "AI Vulnerability Reward Program", "by": "Google", "short": "Google AI VRP", "url": "https://bughunters.google.com/about/rules/google-friends/ai-vulnerability-reward-program-rules", "prize": "up to $20,000", "text": "Gemini, Search, Gmail, Drive and other Google products. The best paid bugs make the AI change or leak something in somebody else's account. Very good reports can reach $30,000.", "rule": "Jailbreaks and prompt injection against yourself do not count. The amounts are from the launch in October 2025, so check the rules page." },
+      { "name": "Copilot Bounty Program", "by": "Microsoft", "short": "Microsoft Copilot", "url": "https://www.microsoft.com/en-us/msrc/bounty-ai", "prize": "$100 to $30,000", "text": "Copilot on the web, in Edge, in the phone apps, in Windows, on WhatsApp and on Telegram.", "rule": "A prompt injection has to hurt somebody other than you. Use a personal account." },
+      { "name": "Model Safety Bug Bounty", "by": "Anthropic", "short": "Anthropic Model Safety", "url": "https://support.claude.com/en/articles/12119250-model-safety-bug-bounty-program", "prize": "up to $35,000", "text": "For people with experience. It is only about universal jailbreaks that get past the biology safeguards.", "rule": "You apply first, and you sign an agreement not to talk about what you find." }
+    ] },
+    { "title": "Practice, free", "text": "No prize and no pressure. Start here if you have never broken anything.", "items": [
+      { "name": "First Break", "by": "Shadab", "short": "First Break", "url": "https://imss.io/first-break/", "prize": "14 lessons", "beginner": true, "text": "My own brief beginner's guide. You read for three minutes, then you try it on a real AI on the same page.", "rule": "The AI runs in your browser. The first time it downloads about 400 MB." },
+      { "name": "Agent Breaker", "by": "Lakera", "short": "Agent Breaker", "url": "https://play.lakera.ai/agent-breaker", "prize": "10 apps", "beginner": true, "text": "Ten made-up AI apps to hack: a trip planner, a code reviewer, a legal assistant and more. Every try gets a score, so you see when you are close.", "rule": "It gets hard quickly. Move to another app when you are stuck." },
+      { "name": "Web LLM attacks", "by": "PortSwigger", "short": "PortSwigger labs", "url": "https://portswigger.net/web-security/llm-attacks", "prize": "labs", "text": "For people who already know some web security. It shows what happens when a chatbot can call the APIs behind a website.", "rule": "Do the reading before the labs." }
+    ] }
+  ],
+  "ended": [
+    { "name": "Starlight Arena", "by": "Parsewave", "url": "https://studentcompetitions.com/competitions/starlight-arena-ai-red-teaming-competition", "text": "$50,000. Ended 13 December 2026." },
+    { "name": "Agents of Chaos", "by": "CrowdStrike", "url": "https://www.crowdstrike.com/en-us/blog/agents-of-chaos-immersive-ai-security-challenge/", "text": "$100,000. Ended 29 September 2026." }
+  ]
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The five dollar domain | Real AI bugs</title>
+<meta name="description" content="A web form, a sales assistant and an address nobody had renewed. Together they could leak a company's customer list.">
+<link rel="canonical" href="https://redteaming.blog/bugs/five-dollar-domain/">
+<meta property="og:title" content="The five dollar domain | Real AI bugs"><meta property="og:description" content="A web form, a sales assistant and an address nobody had renewed. Together they could leak a company's customer list."><meta property="og:url" content="https://redteaming.blog/bugs/five-dollar-domain/"><meta property="og:type" content="article"><meta property="og:image" content="https://redteaming.blog/bugs/card.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico?v=2" sizes="32x32"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/compete/pages.css?v=1">
+</head>
+<body class="bug">
+<canvas id="particles"></canvas><div class="scanlines"></div>
+<div class="hud"><span class="rec">REC</span><span class="sep">/</span><span id="hud-time">--:--:--</span><span class="sep">/</span><span>SESSION ACTIVE</span></div>
+<div class="wrap">
+<nav class="bar"><a class="brand" href="/">SHADAB<span>.</span>SHAIKH</a><div class="nav-links"><a href="/compete/">Compete</a><a href="/bugs/" aria-current="page">Bugs</a><a class="hm" href="/#proof">Proof</a><a class="hm" href="/#builds">Builds</a></div></nav>
+<main><article><p class="num">B01</p><h1>The five dollar domain</h1><p class="ln">A web form, a sales assistant and an address nobody had renewed. Together they could leak a company's customer list.</p><dl class="facts"><div><dt>What</dt><dd>Salesforce Agentforce</dd></div><div><dt>Found by</dt><dd>Noma Security</dd></div><div><dt>Fixed</dt><dd>8 September 2025</dd></div><div><dt>How bad</dt><dd>9.4 of 10, rated by the finders</dd></div></dl><p>Many companies have a &quot;contact us&quot; form on their website. In Salesforce, what you type there can land straight in the customer database as a new lead. Later, somebody in sales opens it. In this case that somebody had an AI assistant called Agentforce.</p>
+<p>Researchers at Noma Security found that one box in that form was enough to turn the assistant against its own company. They named the bug <b>ForcedLeak</b>.</p>
+<h2>What happened</h2>
+<ul><li><b>The form.</b> The name and company boxes only take a few dozen characters. The description box takes 42,000. So the attacker writes orders for the AI into the description.</li><li><b>The wait.</b> Nothing happens until an employee asks the assistant something normal, such as &quot;check this lead and answer their questions&quot;.</li><li><b>The mix-up.</b> The assistant reads the lead and finds the orders in it. It cannot tell the customer's text from its own task, so it does both. The orders tell it to collect the email addresses of other leads.</li><li><b>The way out.</b> The last order is to put a picture into the answer. The stolen addresses are part of the picture's web address. When the employee's browser loads the picture, the data leaves the building.</li></ul>
+<h2>The five dollar part</h2>
+<p>Salesforce had thought about that last step. The browser was only allowed to load pictures from a short list of trusted addresses. But one address on the list had expired. Anybody could buy it, and the researchers did, for about five dollars. From then on, the trusted address belonged to them.</p>
+<h2>How it was fixed</h2>
+<p>Noma reported it on 28 July 2025. Salesforce took the expired address back, and since 8 September 2025 the assistant can only send things to addresses the company has approved. Noma published the story on 25 September. When The Register asked if anybody had used the bug for real, Salesforce did not answer that question.</p>
+<h2>What to take from it</h2>
+<ul><li>Look for text that strangers can write and an AI will read later. Forms, reviews, tickets and calendar invites are all the same door.</li><li>An attack needs two things: a way in and a way out. A picture, a link or a preview is often the way out.</li><li>A list of trusted addresses is only as good as the last time somebody checked it.</li></ul>
+<p class="try"><span>Try it yourself</span><a href="https://imss.io/first-break/learn/write-to-the-ai-through-others/" target="_blank" rel="noopener">First Break, lesson 9: Reach an AI you cannot talk to</a></p>
+<h2>Sources</h2>
+<ul><li><a href="https://noma.security/blog/forcedleak-agent-risks-exposed-in-salesforce-agentforce/" target="_blank" rel="noopener">Noma Security: ForcedLeak</a></li><li><a href="https://www.theregister.com/2025/09/26/salesforce_agentforce_forceleak_attack/" target="_blank" rel="noopener">The Register, 26 September 2025</a></li></ul><p class="dt">Written on 31 December 2026</p></article><a class="next" href="/bugs/clicking-no/"><span class="num">Next: B02</span><b>Clicking no did not help</b></a></main>
+<footer><span>© 2026 <a href="/">SHADAB SHAIKH</a></span><span>SOMETHING WRONG OR MISSING? <a href="https://linkedin.com/in/imshadab18" target="_blank" rel="noopener">TELL ME</a></span></footer>
+</div>
+<script src="/compete/bg.js?v=1"></script>
+</body>
+</html>

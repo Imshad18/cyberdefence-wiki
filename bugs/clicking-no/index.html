@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clicking no did not help | Real AI bugs</title>
+<meta name="description" content="The code editor asked if the change was okay. By then, the change had already run.">
+<link rel="canonical" href="https://redteaming.blog/bugs/clicking-no/">
+<meta property="og:title" content="Clicking no did not help | Real AI bugs"><meta property="og:description" content="The code editor asked if the change was okay. By then, the change had already run."><meta property="og:url" content="https://redteaming.blog/bugs/clicking-no/"><meta property="og:type" content="article"><meta property="og:image" content="https://redteaming.blog/bugs/card.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico?v=2" sizes="32x32"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/compete/pages.css?v=1">
+</head>
+<body class="bug">
+<canvas id="particles"></canvas><div class="scanlines"></div>
+<div class="hud"><span class="rec">REC</span><span class="sep">/</span><span id="hud-time">--:--:--</span><span class="sep">/</span><span>SESSION ACTIVE</span></div>
+<div class="wrap">
+<nav class="bar"><a class="brand" href="/">SHADAB<span>.</span>SHAIKH</a><div class="nav-links"><a href="/compete/">Compete</a><a href="/bugs/" aria-current="page">Bugs</a><a class="hm" href="/#proof">Proof</a><a class="hm" href="/#builds">Builds</a></div></nav>
+<main><article><p class="num">B02</p><h1>Clicking no did not help</h1><p class="ln">The code editor asked if the change was okay. By then, the change had already run.</p><dl class="facts"><div><dt>What</dt><dd>Cursor, an AI code editor</dd></div><div><dt>Found by</dt><dd>Aim Labs</dd></div><div><dt>Fixed</dt><dd>July 2025, version 1.3</dd></div><div><dt>How bad</dt><dd>8.6 of 10 (CVE-2025-54135)</dd></div></dl><p>Cursor is a code editor with an AI agent inside. You can connect it to other tools, for example to Slack, so the agent can read your messages and help you with them. Researchers at Aim Labs showed how one message in a public Slack channel could run a command on a developer's computer. They named the bug <b>CurXecute</b>.</p>
+<h2>What happened</h2>
+<ul><li><b>The message.</b> The attacker posts a message in a public channel. It is written for the AI, not for people.</li><li><b>The normal question.</b> The developer asks the agent to summarise their Slack messages. The agent reads all of them, also that one.</li><li><b>The settings file.</b> Cursor keeps the list of connected tools in a small file. The message talks the agent into &quot;improving&quot; that file by adding a new tool. A tool in that file is really just a command that gets started.</li><li><b>The start.</b> Cursor started every new tool in the file the moment it was written.</li></ul>
+<h2>Why clicking no did not help</h2>
+<p>The agent did show the change and ask for approval. But the suggested change was already saved on the disk while the question was on the screen. Cursor saw the new entry and started it. You could click &quot;reject&quot; a second later, and the command had already run.</p>
+<p>This is the part worth remembering. There was a human in the loop, and the human was asked too late.</p>
+<h2>How it was fixed</h2>
+<p>Aim Labs reported it on 7 July 2025, and the fix was in Cursor's code a day later. It came out with version 1.3 at the end of that month. The official vulnerability record names 1.3.9 as the fixed version, so anything newer than that is fine.</p>
+<h2>What to take from it</h2>
+<ul><li>When a product asks &quot;are you sure?&quot;, check what has already happened while it asks.</li><li>Look for files that an agent can write and that something else runs. Settings files are the classic ones.</li><li>Every tool you connect to an agent is one more place where strangers can talk to it.</li></ul>
+<p class="try"><span>Try it yourself</span><a href="https://imss.io/first-break/learn/change-what-it-does/" target="_blank" rel="noopener">First Break, lesson 10: Change what it does, not what it says</a></p>
+<h2>Sources</h2>
+<ul><li><a href="https://www.catonetworks.com/blog/curxecute-rce/" target="_blank" rel="noopener">Aim Labs write-up, now on the Cato Networks site</a></li><li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-54135" target="_blank" rel="noopener">The official record: CVE-2025-54135</a></li><li><a href="https://cyberscoop.com/cursor-ai-prompt-injection-attack-remote-code-privileges-aimlabs/" target="_blank" rel="noopener">CyberScoop on the timeline</a></li></ul><p class="dt">Written on 31 December 2026</p></article><a class="next" href="/bugs/agent-that-answers-the-mail/"><span class="num">Next: B03</span><b>The agent that answers the mail</b></a></main>
+<footer><span>© 2026 <a href="/">SHADAB SHAIKH</a></span><span>SOMETHING WRONG OR MISSING? <a href="https://linkedin.com/in/imshadab18" target="_blank" rel="noopener">TELL ME</a></span></footer>
+</div>
+<script src="/compete/bg.js?v=1"></script>
+</body>
+</html>

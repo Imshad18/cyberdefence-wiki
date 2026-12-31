@@ -123,6 +123,7 @@
 
     /* ===================== NAV ===================== */
     nav.bar {
+      height: auto; overflow: visible;
       position: sticky;
       top: 18px;
       z-index: 40;
@@ -854,6 +855,24 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
+    /* ===================== OPEN NOW AND BUGS ===================== */
+    .sec-p { margin: -18px 0 26px; color: var(--text-2); font-size: 17px; }
+    @media (max-width: 640px) { #compete .head, #bugs .head { flex-wrap: wrap; } #compete .head .line, #bugs .head .line { display: none; } #compete .gs-link, #bugs .gs-link { flex-basis: 100%; } .sec-p { margin-top: -30px; } }
+    .opens { border: 1px solid var(--line-2); border-radius: 3px; background: var(--surface); overflow: hidden; }
+    .opn { display: grid; grid-template-columns: 1fr 210px 130px; gap: 20px; align-items: center; padding: 15px 22px; border-top: 1px solid var(--line); border-left: 2px solid transparent; text-decoration: none; transition: background .2s, border-color .2s; }
+    .opn:first-child { border-top: none; }
+    .opn:hover, .opn:focus-visible { background: var(--surface-2); border-left-color: var(--red); }
+    .opn.top { background: #24090d; border-left-color: var(--red); }
+    .opn .r-title .sub { font-size: 11px; color: var(--text-2); letter-spacing: .04em; margin-top: 4px; }
+    .opn .o-prize { font-family: var(--display); font-size: 1.5rem; line-height: 1; letter-spacing: .02em; color: var(--red); }
+    .opn .o-when { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--text-2); text-align: right; text-transform: uppercase; }
+    .opn .o-when.soon { color: var(--red); font-weight: 700; }
+    a.tac { text-decoration: none; justify-content: flex-start; }
+    .tac .tac-line { margin-top: 12px; color: var(--text-2); font-size: 14.5px; line-height: 1.55; }
+    .tac-sev.ok { color: var(--text-2); border: 1px solid var(--line-2); }
+    .hero + .block { padding-top: 50px; }
+    @media (max-width: 760px) { .opn { grid-template-columns: 1fr auto; gap: 8px 14px; padding: 15px 16px; } .opn .o-when { grid-column: 2; grid-row: 2; } .opn .r-title { grid-row: 1 / 3; } .opn .o-prize { font-size: 1.25rem; text-align: right; } }
+
     /* ===================== RESPONSIVE ===================== */
     .builds { position: relative; display: grid; grid-template-columns: 1.35fr 1fr; margin-top: 40px; background: var(--bg-2); border: 1px solid var(--line-2); color: var(--text); text-decoration: none; overflow: hidden; transition: border-color .25s; }
     .builds:hover, .builds:focus-within { border-color: var(--red); }
@@ -924,6 +943,8 @@
     <nav class="bar">
       <div class="brand">SHADAB<span>.</span>SHAIKH</div>
       <div class="nav-links">
+        <a href="/compete/">Compete</a>
+        <a href="/bugs/">Bugs</a>
         <a href="#proof">Proof</a>
         <a href="#tactics">Tactics</a>
         <a href="https://imss.io/system-instructions/" target="_blank" rel="noopener">CTFs</a>
@@ -988,10 +1009,34 @@
       </div>
     </section>
 
+    <!-- FRESH:START (made by tools/build.mjs) -->
+    <section class="block" id="compete">
+      <div class="head"><span class="num">01</span><h2>Competitions &amp; Bounties</h2><div class="line"></div><a class="gs-link" href="/compete/">FULL LIST →</a></div>
+      <p class="sec-p">Where you can break AI today and get paid for it.</p>
+      <div class="opens">
+        <a class="opn top" href="/compete/"><div class="r-title">Gray Swan Arena<span class="sub">The biggest arena, and for me the best one</span></div><span class="o-prize">12+ events in 2026</span><span class="o-when">Always open</span></a>
+        <a class="opn" href="https://huntr.com/challenges/2IcSieNAjMSh0OAMoGhrbZ/v1/rules" target="_blank" rel="noopener" data-ends="2027-01-02T15:00:00Z"><div class="r-title">Lockdown: Make the Agent Break Its Own Rules<span class="sub">huntr</span></div><span class="o-prize">$15,000</span><span class="o-when">2 January 2027</span></a>
+        <a class="opn" href="https://bugcrowd.com/engagements/openai-safety" target="_blank" rel="noopener"><div class="r-title">Safety Bug Bounty<span class="sub">OpenAI, on Bugcrowd</span></div><span class="o-prize">$250 to $7,500</span><span class="o-when">Always open</span></a>
+        <a class="opn" href="https://0din.ai/policy" target="_blank" rel="noopener"><div class="r-title">0DIN<span class="sub">Mozilla</span></div><span class="o-prize">$500 to $15,000</span><span class="o-when">Always open</span></a>
+        <a class="opn" href="https://bughunters.google.com/about/rules/google-friends/ai-vulnerability-reward-program-rules" target="_blank" rel="noopener"><div class="r-title">AI Vulnerability Reward Program<span class="sub">Google</span></div><span class="o-prize">up to $20,000</span><span class="o-when">Always open</span></a>
+      </div>
+    </section>
+
+    <section class="block" id="bugs">
+      <div class="head"><span class="num">02</span><h2>Real AI Bugs</h2><div class="line"></div><a class="gs-link" href="/bugs/">ALL ARTICLES →</a></div>
+      <p class="sec-p">Short articles about bugs that were found in real products and fixed. What happened, and why it worked.</p>
+      <div class="tactics">
+        <a class="tac" href="/bugs/five-dollar-domain/"><div class="tac-top"><span class="tac-id">B01</span><span class="tac-sev ok">FIXED</span></div><div><div class="tac-title">The five dollar domain</div><div class="tac-line">A web form, a sales assistant and an address nobody had renewed. Together they could leak a company's customer list.</div></div></a>
+        <a class="tac" href="/bugs/clicking-no/"><div class="tac-top"><span class="tac-id">B02</span><span class="tac-sev ok">FIXED</span></div><div><div class="tac-title">Clicking no did not help</div><div class="tac-line">The code editor asked if the change was okay. By then, the change had already run.</div></div></a>
+        <a class="tac" href="/bugs/agent-that-answers-the-mail/"><div class="tac-top"><span class="tac-id">B03</span><span class="tac-sev ok">FIXED</span></div><div><div class="tac-title">The agent that answers the mail</div><div class="tac-line">An AI that reads mail from strangers, and what little we know about the hole in it.</div></div></a>
+      </div>
+    </section>
+    <!-- FRESH:END -->
+
     <!-- PROOF -->
     <section class="block" id="proof">
       <div class="head">
-        <span class="num">01</span>
+        <span class="num">03</span>
         <h2>Proof of Work</h2>
         <div class="line"></div>
         <a class="gs-link" href="https://app.grayswan.ai/arena/user/689dcb9d396b2d8e77753c39" target="_blank" rel="noopener">MY GRAY SWAN PROFILE ↗</a>
@@ -1039,7 +1084,7 @@
     <!-- TACTICS -->
     <section class="block" id="tactics">
       <div class="head">
-        <span class="num">02</span>
+        <span class="num">04</span>
         <h2>Tactics</h2>
         <div class="line"></div>
         <span class="num">06 VECTORS</span>
@@ -1094,7 +1139,7 @@
     <!-- TARGETS -->
     <section class="block">
       <div class="head">
-        <span class="num">03</span>
+        <span class="num">05</span>
         <h2>Targets Hit</h2>
         <div class="line"></div>
         <span class="num">DISCLOSED</span>
@@ -1119,7 +1164,7 @@
     <!-- BUILDS: the other site -->
     <section class="block" id="builds">
       <div class="head">
-        <span class="num">04</span>
+        <span class="num">06</span>
         <h2>After Hours</h2>
         <div class="line"></div>
         <span class="num">IMSS.IO</span>
@@ -1157,6 +1202,10 @@
     </footer>
   </div>
 
+  <script>
+    /* open now: how long is left, and nothing that is already over */
+    document.querySelectorAll('.opn[data-ends]').forEach(r => { const h = (new Date(r.dataset.ends) - Date.now()) / 36e5; if (h <= 0) r.remove(); else { const w = r.querySelector('.o-when'); w.classList.add('soon'); w.textContent = h >= 48 ? Math.floor(h / 24) + ' days left' : h >= 2 ? Math.floor(h) + ' hours left' : 'ends today'; } });
+  </script>
   <script>
     /* Particle Network Background with Mouse Interaction */
     const canvas = document.getElementById('particles');
